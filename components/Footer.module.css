@@ -1,0 +1,12 @@
+.ft{border-top:1px solid var(--line);padding:64px 0 40px}
+.col{display:flex;flex-direction:column;gap:40px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.brand{font-size:clamp(56px,12vw,180px);font-weight:700;letter-spacing:-0.06em;line-height:.85;color:var(--paper)}
+.img{height:180px;width:auto}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px;color:var(--t3)}
+.social{display:flex;flex-wrap:wrap;gap:24px}
+.social a{color:var(--t-nav)}
+
+@media (max-width:600px){
+  .img{height:120px}
+}

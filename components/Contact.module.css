@@ -1,0 +1,20 @@
+.contact{background:var(--blue);color:#fff}
+.inner{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.copy{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.copy h2{font-size:clamp(40px,6.4vw,96px);line-height:.95}
+.wave{height:210px;width:auto;align-self:flex-start}
+
+.form{flex:1 1 380px;min-width:0;background:#fff;color:var(--ink);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.form h3{font-size:24px;font-weight:600}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.form input,.form select{min-height:50px;border:1px solid var(--bd-light);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);width:100%}
+.form input:focus,.form select:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.form input[aria-invalid="true"]{border-color:#E5484D}
+.form :global(.btn){width:100%}
+.error{color:#C62A2F;font-size:14px}
+
+@media (max-width:600px){
+  .wave{height:140px}
+  .links :global(.btn){flex:1 1 auto}
+  .form{padding:24px}
+}

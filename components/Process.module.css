@@ -1,0 +1,6 @@
+.col{display:flex;flex-direction:column;gap:56px}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:32px}
+.steps li{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.steps h3{font-size:22px;font-weight:600}
+.steps p{color:var(--t-dark2)}
+.num{font-size:56px;font-weight:600;letter-spacing:-0.05em;color:var(--blue);line-height:1.2}

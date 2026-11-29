@@ -1,0 +1,72 @@
+/* Tokens, base y utilidades compartidas. Los estilos de cada sección viven en su *.module.css */
+:root{
+  --ink:#0E0F12; --paper:#F2F1EE; --blue:#2F5BFF; --blue-h:#5C7DFF; --blue-l:#8DB2FF;
+  --violet:#8C93FF; --green:#3DDC97; --pale:#DDE3FF;
+  --line:#23252C; --line2:#2A2D35; --line3:#3A3D46; --card:#17191E; --ph:#1E2128;
+  --t2:#A6AAB5; --t3:#8A8F9B; --t-nav:#B9BCC6; --t-dark2:#4B505C; --t-dark3:#5B606C; --bd-light:#D5D7DD;
+  --sans:var(--font-sans),'Inter Tight',system-ui,sans-serif;
+  --mono:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;
+  --sec:128px;
+}
+@media (max-width:860px){:root{--sec:96px}}
+@media (max-width:600px){:root{--sec:80px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);font-family:var(--sans);color:var(--paper);font-size:17px;line-height:1.55;overflow-x:clip}
+img,video{max-width:100%}
+a{color:var(--blue)}a:hover{color:var(--blue-h)}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{letter-spacing:-0.045em;font-weight:600}
+:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+
+/* Layout */
+.w{max-width:1240px;margin:0 auto;padding:0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.sec{padding:var(--sec) 0}
+.light{background:var(--paper);color:var(--ink)}
+.h2{font-size:clamp(34px,4.6vw,64px);line-height:1.02}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.sec-title{display:flex;flex-direction:column;gap:20px;max-width:760px}
+.deco{height:200px;width:auto}
+.grid{display:grid;gap:20px;padding:0;list-style:none}
+@media (max-width:600px){
+  .w{padding:0 20px}
+  html{scroll-padding-top:72px}
+  .deco{height:140px}
+}
+
+/* Texto */
+.lb{font-family:var(--mono);font-size:13px;letter-spacing:0.08em;text-transform:uppercase}
+.c-blue{color:var(--blue)}.c-violet{color:var(--violet)}.c-mute{color:var(--t3)}.c-pale{color:var(--pale)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-light,.btn-light:hover{background:var(--paper);color:var(--ink)}
+.btn-blue,.btn-blue:hover{background:var(--blue);color:#fff}
+.btn-ghost,.btn-ghost:hover{color:var(--paper);border:1px solid var(--line3);background:transparent}
+.btn-white,.btn-white:hover{background:#fff;color:var(--blue)}
+.btn-dark,.btn-dark:hover{background:var(--ink);color:#fff}
+.btn-outline-w,.btn-outline-w:hover{border:1px solid #fff;color:#fff}
+
+/* Placeholder de contenido pendiente */
+.ph{border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:12px;padding:12px}
+
+/* Animaciones */
+.stk{animation:bob 4s ease-in-out infinite;transform-origin:50% 90%;transition:transform .25s;cursor:pointer}
+.stk:hover{animation-play-state:paused;transform:scale(1.08) rotate(-4deg)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2deg)}}
+.a2{animation-name:wig;animation-duration:3.2s}@keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.a4{animation-name:pop;animation-duration:2.6s}@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.05) translateY(-6px)}}
+.a3{animation-delay:-1.5s}
+.glow{text-shadow:0 0 18px rgba(141,178,255,.35),0 0 48px rgba(47,91,255,.35)}
+.glw{text-shadow:0 0 20px rgba(255,255,255,.45),0 0 56px rgba(255,255,255,.25)}
+.shine{background:linear-gradient(100deg,#2F5BFF 20%,#8DB2FF 40%,#fff 50%,#8DB2FF 60%,#2F5BFF 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 18px rgba(47,91,255,.55))}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stk,.shine{animation:none}
+  .shine{color:var(--blue-l);background:none;-webkit-background-clip:border-box;background-clip:border-box}
+}

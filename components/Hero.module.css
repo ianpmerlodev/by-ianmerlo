@@ -1,0 +1,40 @@
+.hero{padding:96px 0 72px}
+.inner{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.copy{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.copy h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
+.kicker{color:var(--violet);display:flex;align-items:center;gap:10px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.lead{font-size:20px;color:var(--t2);max-width:560px}
+
+.vis{flex:1 1 420px;min-width:0;position:relative;padding:24px 0 40px 120px}
+.browser{background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.light{width:10px;height:10px;border-radius:50%;background:var(--line3)}
+.url{flex:1;margin-left:10px;background:var(--ink);border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placeholder{height:340px;border-radius:0;background:var(--ph);color:var(--t3)}
+.shot{display:block;width:100%;height:340px;object-fit:cover;object-position:top}
+.ian{position:absolute;left:0;bottom:-6px;height:440px;z-index:2}
+
+.badge{position:absolute;right:-12px;border-radius:16px;display:flex;flex-direction:column;gap:2px;z-index:3}
+.badge :global(.lb){font-size:11px}
+.big{font-weight:700;line-height:1.2}
+.ps{bottom:0;background:var(--paper);color:var(--ink);padding:16px 20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.ps :global(.lb){color:var(--t-dark3)}
+.ps .big{font-size:34px;letter-spacing:-0.03em}
+.ps small{font-size:16px;color:var(--t-dark3)}
+.load{top:0;background:var(--blue);color:#fff;padding:14px 18px}
+.load :global(.lb){color:var(--pale)}
+.load .big{font-size:28px}
+
+@media (max-width:600px){
+  .hero{padding:56px 0}
+  .inner{gap:40px}
+  .copy{gap:24px}
+  .lead{font-size:18px}
+  .ctas :global(.btn){flex:1 1 auto}
+  .vis{padding:24px 0 40px}
+  .placeholder,.shot{height:240px}
+  .ian{height:220px;left:-10px;bottom:-14px}
+  .badge{right:-6px}
+  .ps .big{font-size:28px}
+}
