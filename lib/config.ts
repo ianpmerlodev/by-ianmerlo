@@ -1,6 +1,6 @@
 // ====== CONFIGURÁ ESTO ======
-export const WHATSAPP = '549XXXXXXXXXX'; // código de país + área + número, sin + ni espacios. Ej: 5491123456789
-export const EMAIL = 'tu@mail.com';
+export const WHATSAPP = '5492215236489'; // código de país + área + número, sin + ni espacios
+export const EMAIL = 'contacto.ianpmerlo@gmail.com';
 export const SITE_URL = 'https://ianpmerlodev.github.io/by-ianmerlo'; // cambiá cuando tengas dominio propio
 export const SOCIAL = {
   instagram: '#',
