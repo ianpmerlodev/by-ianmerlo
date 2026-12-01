@@ -13,6 +13,14 @@ const LINKS = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -22,7 +30,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className={s.hd}>
+    <header className={`${s.hd} ${scrolled ? s.scrolled : ''}`}>
       <div className={`w ${s.inner}`}>
         <a href="#top" className={s.brand}>
           <span className="dot" />

@@ -1,5 +1,6 @@
 .marquee{background:var(--blue);color:#fff;padding:22px 0;overflow:hidden;font-size:26px;font-weight:600;letter-spacing:-0.02em}
-.track{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:mq 30s linear infinite}
-@keyframes mq{to{transform:translateX(calc(-50% - 24px))}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}}
+/* El movimiento lo hace Marquee.tsx (se acelera con el scroll). El gap va como padding para que
+   las dos mitades midan exactamente lo mismo y la vuelta no se note. */
+.track{display:flex;white-space:nowrap;width:max-content;will-change:transform}
+.track span{padding-right:48px}
 @media (max-width:600px){.marquee{font-size:20px;padding:16px 0}}

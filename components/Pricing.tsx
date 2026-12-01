@@ -22,19 +22,19 @@ export default function Pricing() {
   return (
     <section id="precios" className="sec">
       <div className={`w ${s.col}`}>
-        <div className="sec-head">
+        <div className="sec-head" data-rv>
           <div className="sec-title">
             <span className="lb c-violet">(05) — Inversión</span>
             <h2 className="h2 glow">Precios claros</h2>
           </div>
           <div className={s.note}>
             <p>Los proyectos se toman por orden de confirmación. Cupos limitados por mes.</p>
-            <img src={asset('/assets/ian-feliz.webp')} width={320} height={338} alt="Ian feliz" className={`stk a4 ${s.noteImg}`} loading="lazy" decoding="async" />
+            <img src={asset('/assets/ian-feliz.webp')} width={320} height={338} alt="Ian feliz" className={`stk a4 ${s.noteImg}`} data-speed="0.08" loading="lazy" decoding="async" />
           </div>
         </div>
         <div className={`grid ${s.grid}`}>
           {PLANS.map(p => (
-            <div key={p.label} className={`${s.plan} ${p.featured ? s.featured : ''}`}>
+            <div key={p.label} className={`${s.plan} ${p.featured ? s.featured : ''}`} data-rv data-tilt>
               <span className={`lb ${p.featured ? 'c-blue' : 'c-mute'}`}>{p.label}</span>
               <p className={s.amt}>{p.price}</p>
               <p className={s.desc}>{p.desc}</p>

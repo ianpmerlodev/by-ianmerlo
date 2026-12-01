@@ -52,6 +52,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${mono.variable}`}>
+      <head>
+        {/* Activa la aparición al deslizar antes del primer pintado (evita parpadeo). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('rv-on');setTimeout(function(){if(!window.__rv)d.classList.remove('rv-on')},3000)}",
+          }}
+        />
+      </head>
       <body>
         {children}
         {/* Solo en los builds de Vercel: en GitHub Pages el script de analytics no existe y daría 404. */}

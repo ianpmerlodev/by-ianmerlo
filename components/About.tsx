@@ -12,15 +12,15 @@ export default function About() {
     <section className="sec light">
       <div className={`w ${s.about}`}>
         <div className={s.copy}>
-          <span className="lb c-blue">(01) — Sobre mí</span>
-          <h2 className="h2">
+          <span className="lb c-blue" data-rv>(01) — Sobre mí</span>
+          <h2 className="h2" data-rv>
             Tu negocio no necesita otra web linda. <span className="c-mute">Necesita una que funcione.</span>
           </h2>
-          <p className={s.text}>
+          <p className={s.text} data-rv>
             Soy Ian Merlo. Creo y optimizo páginas web con un objetivo claro: que cada visita tenga más
             chances de convertirse en cliente. [Sumá 1–2 líneas sobre tu trayectoria.]
           </p>
-          <div className={s.stats}>
+          <div className={s.stats} data-rv>
             {STATS.map(([n, label]) => (
               <div key={label}>
                 <p className={s.stat}>{n}</p>
@@ -29,9 +29,9 @@ export default function About() {
             ))}
           </div>
         </div>
-        <div className={s.card}>
+        <div className={s.card} data-rv>
           <span className={`lb ${s.cardLabel}`}>Mate en mano, web en marcha</span>
-          <img src={asset('/assets/ian-mate.webp')} width={286} height={312} alt="Ian tomando mate" className="stk a4" loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-mate.webp')} width={286} height={312} alt="Ian tomando mate" className="stk a4" data-speed="0.05" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>

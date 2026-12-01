@@ -22,16 +22,16 @@ export default function Works() {
     <section id="trabajos" className={`sec ${s.works}`}>
       <div className={`w ${s.col}`}>
         <div className={s.head}>
-          <span className="lb c-violet">(02) — Trabajos</span>
-          <h2 className="glow">
+          <span className="lb c-violet" data-rv>(02) — Trabajos</span>
+          <h2 className="glow" data-rv>
             De tiendas a <span className="shine" data-text="marcas.">marcas.</span>
           </h2>
-          <p>Tiendas reales, en movimiento. Tocá una para verla de principio a fin.</p>
+          <p data-rv>Tiendas reales, en movimiento. Tocá una para verla de principio a fin.</p>
         </div>
 
         <div className={s.phones}>
           {WORKS.map((w, i) => (
-            <figure key={i} className={s.phone}>
+            <figure key={i} className={s.phone} data-rv>
               <div className={s.frame}>
                 {w.video ? (
                   <AutoplayVideo src={asset(w.video)} poster={w.poster && asset(w.poster)} aria-label={w.alt} className={s.media} />
@@ -44,7 +44,7 @@ export default function Works() {
           ))}
         </div>
 
-        <div className={s.logos}>
+        <div className={s.logos} data-rv>
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className={`ph ${s.logo}`}>Logo cliente</div>
           ))}

@@ -4,6 +4,7 @@ import s from './Hero.module.css';
 export default function Hero() {
   return (
     <section id="top" className={s.hero}>
+      <div className={s.spot} data-spot aria-hidden="true" />
       <div className={`w ${s.inner}`}>
         <div className={s.copy}>
           <span className={`lb ${s.kicker}`}>
@@ -23,7 +24,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={s.vis}>
+        <div className={s.vis} data-speed="0.08">
           <div className={s.browser}>
             <div className={s.bar}>
               <span className={s.light} />
@@ -39,14 +40,15 @@ export default function Hero() {
             alt="Ilustración de Ian Merlo"
             className={`stk ${s.ian}`}
             fetchPriority="high"
+            data-speed="0.06"
           />
-          <div className={`${s.badge} ${s.ps}`}>
+          <div className={`${s.badge} ${s.ps}`} data-speed="0.14">
             <span className="lb">PageSpeed</span>
             <span className={s.big}>
               [XX]<small>/100</small>
             </span>
           </div>
-          <div className={`${s.badge} ${s.load}`}>
+          <div className={`${s.badge} ${s.load}`} data-speed="-0.06">
             <span className="lb">Carga</span>
             <span className={s.big}>[X]s</span>
           </div>

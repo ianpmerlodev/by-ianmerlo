@@ -12,16 +12,16 @@ export default function Process() {
   return (
     <section id="proceso" className="sec light">
       <div className={`w ${s.col}`}>
-        <div className="sec-head">
+        <div className="sec-head" data-rv>
           <div className="sec-title">
             <span className="lb c-blue">(04) — Proceso</span>
             <h2 className="h2">Simple, claro y sin vueltas</h2>
           </div>
-          <img src={asset('/assets/ian-notas.webp')} width={316} height={321} alt="Ian tomando notas" className="stk a3 deco" loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-notas.webp')} width={316} height={321} alt="Ian tomando notas" className="stk a3 deco" data-speed="0.1" loading="lazy" decoding="async" />
         </div>
         <ol className={`grid ${s.steps}`}>
           {STEPS.map(([title, text], i) => (
-            <li key={title}>
+            <li key={title} data-rv>
               <span className={s.num}>{String(i + 1).padStart(2, '0')}</span>
               <h3>{title}</h3>
               <p>{text}</p>

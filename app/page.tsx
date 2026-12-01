@@ -13,12 +13,16 @@ import { ServiceProvider } from '@/components/ServiceContext';
 import MotionObserver from '@/components/MotionObserver';
 import StructuredData from '@/components/StructuredData';
 import WhatsAppFab from '@/components/WhatsAppFab';
+import SmoothScroll from '@/components/SmoothScroll';
+import Effects from '@/components/Effects';
 
 export default function Home() {
   return (
     <ServiceProvider>
       <StructuredData />
       <MotionObserver />
+      <SmoothScroll />
+      <Effects />
       <Header />
       <main>
         <Hero />

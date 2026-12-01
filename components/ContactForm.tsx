@@ -38,7 +38,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={s.form} onSubmit={onSubmit} noValidate>
+    <form className={s.form} onSubmit={onSubmit} noValidate data-rv>
       <h3>Pedí tu presupuesto</h3>
       <label>
         Nombre
