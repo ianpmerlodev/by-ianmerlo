@@ -1,0 +1,25 @@
+.fab{
+  position:fixed;z-index:30;
+  right:max(24px,env(safe-area-inset-right));
+  bottom:max(24px,env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:10px;
+  height:60px;padding:0 22px 0 16px;border-radius:999px;
+  background:#25D366;color:#0B2A16;text-decoration:none;font-weight:600;font-size:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08) inset;
+  opacity:0;transform:translateY(16px) scale(.92);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,filter .15s;
+}
+.shown{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{color:#0B2A16;filter:brightness(1.06)}
+.fab:active{transform:scale(.96)}
+.fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* En celular: solo el ícono, redondo */
+@media (max-width:600px){
+  .fab{width:56px;height:56px;padding:0;justify-content:center;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+  .label{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .fab{transition:opacity .2s}
+  .fab:not(.shown){transform:none}
+}

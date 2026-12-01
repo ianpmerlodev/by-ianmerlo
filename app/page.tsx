@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import { ServiceProvider } from '@/components/ServiceContext';
 import MotionObserver from '@/components/MotionObserver';
 import StructuredData from '@/components/StructuredData';
+import WhatsAppFab from '@/components/WhatsAppFab';
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
+      <WhatsAppFab />
     </ServiceProvider>
   );
 }
