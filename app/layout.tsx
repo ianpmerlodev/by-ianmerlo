@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL } from '@/lib/config';
 import './globals.css';
 
@@ -51,7 +52,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Solo en los builds de Vercel: en GitHub Pages el script de analytics no existe y daría 404. */}
+        {process.env.VERCEL && <Analytics />}
+      </body>
     </html>
   );
 }
