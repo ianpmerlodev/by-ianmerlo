@@ -5,7 +5,7 @@ const TEXT = 'Diseño web ✦ Optimización ✦ SEO técnico ✦ Tiendanube ✦ 
 export default function Marquee() {
   return (
     <div className={s.marquee} aria-hidden="true">
-      <div className={s.track}>
+      <div className={s.track} data-anim>
         <span>{TEXT}</span>
         <span>{TEXT}</span>
       </div>

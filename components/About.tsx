@@ -31,7 +31,7 @@ export default function About() {
         </div>
         <div className={s.card}>
           <span className={`lb ${s.cardLabel}`}>Mate en mano, web en marcha</span>
-          <img src={asset('/assets/ian-mate.webp')} alt="Ian tomando mate" className="stk a4" loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-mate.webp')} width={286} height={312} alt="Ian tomando mate" className="stk a4" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>

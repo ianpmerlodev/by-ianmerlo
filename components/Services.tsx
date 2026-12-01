@@ -11,7 +11,7 @@ export default function Services() {
             <span className="lb c-violet">(03) — Servicios</span>
             <h2 className="h2 glow">Cuatro formas de hacer crecer tu web</h2>
           </div>
-          <img src={asset('/assets/ian-laptop.webp')} alt="Ian trabajando en su laptop" className="stk a2 deco" loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-laptop.webp')} width={311} height={311} alt="Ian trabajando en su laptop" className="stk a2 deco" loading="lazy" decoding="async" />
         </div>
 
         <div className={`grid ${s.grid}`}>
@@ -24,7 +24,7 @@ export default function Services() {
           </article>
 
           <article className={`${s.card} ${s.light}`}>
-            <img src={asset('/assets/ian-preocupado.webp')} alt="Ian preocupado por una web lenta" className={`stk ${s.peek}`} loading="lazy" decoding="async" />
+            <img src={asset('/assets/ian-preocupado.webp')} width={260} height={281} alt="Ian preocupado por una web lenta" className={`stk ${s.peek}`} loading="lazy" decoding="async" />
             <span className="lb c-blue">02</span>
             <h3>Optimización web</h3>
             <p>Velocidad, SEO técnico y mejoras de conversión sobre tu web actual, con informe de antes y después.</p>

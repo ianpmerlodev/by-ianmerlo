@@ -17,7 +17,7 @@ export default function Process() {
             <span className="lb c-blue">(04) — Proceso</span>
             <h2 className="h2">Simple, claro y sin vueltas</h2>
           </div>
-          <img src={asset('/assets/ian-notas.webp')} alt="Ian tomando notas" className="stk a3 deco" loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-notas.webp')} width={316} height={321} alt="Ian tomando notas" className="stk a3 deco" loading="lazy" decoding="async" />
         </div>
         <ol className={`grid ${s.steps}`}>
           {STEPS.map(([title, text], i) => (

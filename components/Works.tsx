@@ -22,8 +22,9 @@ export default function Works() {
     <section id="trabajos" className={`sec ${s.works}`}>
       <div className={`w ${s.col}`}>
         <div className={s.head}>
+          <span className="lb c-violet">(02) — Trabajos</span>
           <h2 className="glow">
-            De tiendas a <span className="shine">marcas.</span>
+            De tiendas a <span className="shine" data-text="marcas.">marcas.</span>
           </h2>
           <p>Tiendas reales, en movimiento. Tocá una para verla de principio a fin.</p>
         </div>

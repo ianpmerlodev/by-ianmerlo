@@ -10,10 +10,14 @@ import Contact from '@/components/Contact';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import { ServiceProvider } from '@/components/ServiceContext';
+import MotionObserver from '@/components/MotionObserver';
+import StructuredData from '@/components/StructuredData';
 
 export default function Home() {
   return (
     <ServiceProvider>
+      <StructuredData />
+      <MotionObserver />
       <Header />
       <main>
         <Hero />

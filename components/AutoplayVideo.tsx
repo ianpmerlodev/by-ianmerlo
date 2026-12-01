@@ -2,20 +2,31 @@
 
 import { useEffect, useRef } from 'react';
 
-/** Video en loop que solo se reproduce cuando está en pantalla (ahorra batería y datos). */
+/**
+ * Video en loop que no descarga nada hasta acercarse a la pantalla (se ve el poster),
+ * y se pausa cuando sale de vista. Ahorra datos y batería en celulares.
+ */
 export default function AutoplayVideo(props: React.VideoHTMLAttributes<HTMLVideoElement>) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || !('IntersectionObserver' in window)) return;
+    if (!v) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window)) {
+      if (!reduce) v.play().catch(() => {});
+      return;
+    }
     const io = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.2 },
+      ([entry]) => {
+        if (entry.isIntersecting && !reduce) v.play().catch(() => {});
+        else v.pause();
+      },
+      { rootMargin: '200px 0px', threshold: 0 },
     );
     io.observe(v);
     return () => io.disconnect();
   }, []);
 
-  return <video ref={ref} autoPlay muted loop playsInline preload="metadata" {...props} />;
+  return <video ref={ref} muted loop playsInline preload="none" {...props} />;
 }

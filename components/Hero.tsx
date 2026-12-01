@@ -11,7 +11,7 @@ export default function Hero() {
             Agenda abierta · Creador y optimizador web
           </span>
           <h1 className="glow">
-            Webs que cargan rápido y <span className="shine">venden más.</span>
+            Webs que cargan rápido y <span className="shine" data-text="venden más.">venden más.</span>
           </h1>
           <p className={s.lead}>
             Diseño y desarrollo sitios desde cero, y optimizo los que ya tenés para que carguen al
@@ -35,7 +35,7 @@ export default function Hero() {
             <div className={`ph ${s.placeholder}`}>Captura de tu mejor web</div>
           </div>
           <img
-            src={asset('/assets/ian-hero.webp')}
+            src={asset('/assets/ian-hero.webp')} width={282} height={708}
             alt="Ilustración de Ian Merlo"
             className={`stk ${s.ian}`}
             fetchPriority="high"

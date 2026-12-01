@@ -17,7 +17,7 @@ export default function Faq() {
         <div className={s.head}>
           <span className="lb c-violet">(07) — FAQ</span>
           <h2 className={`glow ${s.title}`}>Lo que suelen preguntarme</h2>
-          <img src={asset('/assets/ian-duda.webp')} alt="Ian con una duda" className={`stk a2 a3 ${s.img}`} loading="lazy" decoding="async" />
+          <img src={asset('/assets/ian-duda.webp')} width={303} height={309} alt="Ian con una duda" className={`stk a2 a3 ${s.img}`} loading="lazy" decoding="async" />
         </div>
         <div className={s.list}>
           {QA.map(([q, a]) => (

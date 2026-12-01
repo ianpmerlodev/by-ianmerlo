@@ -8,7 +8,7 @@
 .ideal{font-size:12px;margin-top:auto}
 
 .blue{background:var(--blue);color:#fff}
-.blue p{color:#E4E9FF}
+.blue p{color:#F0F3FF}
 .blue :global(.lb){color:var(--pale)}
 
 .light{background:var(--paper);color:var(--ink)}

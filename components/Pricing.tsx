@@ -29,7 +29,7 @@ export default function Pricing() {
           </div>
           <div className={s.note}>
             <p>Los proyectos se toman por orden de confirmación. Cupos limitados por mes.</p>
-            <img src={asset('/assets/ian-feliz.webp')} alt="Ian feliz" className={`stk a4 ${s.noteImg}`} loading="lazy" decoding="async" />
+            <img src={asset('/assets/ian-feliz.webp')} width={320} height={338} alt="Ian feliz" className={`stk a4 ${s.noteImg}`} loading="lazy" decoding="async" />
           </div>
         </div>
         <div className={`grid ${s.grid}`}>
