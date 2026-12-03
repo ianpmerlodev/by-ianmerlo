@@ -1,18 +1,40 @@
 .col{display:flex;flex-direction:column;gap:48px}
 .note{display:flex;align-items:flex-end;gap:20px}
-.note p{color:var(--t2);max-width:300px}
+.note p{color:var(--t2);max-width:320px}
+.launch{color:var(--paper);font-weight:600}
 .noteImg{height:170px;width:auto}
+
 .grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
 .plan{border:1px solid var(--line2);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:16px}
-.amt{font-size:44px;font-weight:600;letter-spacing:-0.04em;line-height:1.1}
+.amt{font-size:44px;font-weight:600;letter-spacing:-0.04em;line-height:1.1;white-space:nowrap}
+.from{font-size:18px;font-weight:500;letter-spacing:0;color:var(--t3);margin-right:2px}
+.period{font-size:18px;font-weight:500;letter-spacing:0;color:var(--t3);margin-left:2px}
 .desc{color:var(--t2)}
+.list{list-style:none;margin:4px 0 8px;padding:16px 0 0;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:10px;font-size:15px}
+.list li{display:flex;gap:10px;align-items:baseline}
+.list li::before{content:'✓';color:var(--blue-l);font-weight:700;flex:none}
 .cta{margin-top:auto}
+
 .featured{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .featured .desc{color:var(--t-dark2)}
+.featured .list{border-top-color:var(--bd-light);color:var(--t-dark2)}
+.featured .list li::before{color:var(--blue)}
+
+.extras{margin-top:-28px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.extra{border:1px solid var(--line2);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.extraHead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.extra .amt{font-size:30px}
+.extra .from,.extra .period{font-size:15px}
+.link{color:var(--paper);margin-top:auto;align-self:flex-start}
+.link:hover{color:var(--blue-l)}
+
+.terms{color:var(--t3);font-size:14px;margin-top:-24px}
 
 @media (max-width:600px){
   .note{width:100%;justify-content:space-between}
   .noteImg{height:120px}
   .plan{padding:28px}
-  .amt{font-size:36px}
+  .amt{font-size:38px}
+  .extras{margin-top:-28px}
+  .extra{padding:22px}
 }
