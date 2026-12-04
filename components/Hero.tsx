@@ -45,12 +45,12 @@ export default function Hero() {
           <div className={`${s.badge} ${s.ps}`} data-speed="0.14">
             <span className="lb">PageSpeed</span>
             <span className={s.big}>
-              [XX]<small>/100</small>
+              96<small>/100</small>
             </span>
           </div>
           <div className={`${s.badge} ${s.load}`} data-speed="-0.06">
             <span className="lb">Carga</span>
-            <span className={s.big}>[X]s</span>
+            <span className={s.big}>&lt;1s</span>
           </div>
         </div>
       </div>

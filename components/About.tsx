@@ -18,7 +18,9 @@ export default function About() {
           </h2>
           <p className={s.text} data-rv>
             Soy Ian Merlo. Creo y optimizo páginas web con un objetivo claro: que cada visita tenga más
-            chances de convertirse en cliente. [Sumá 1–2 líneas sobre tu trayectoria.]
+            chances de convertirse en cliente. Hace 7 años que diseño y desarrollo webs, y ya publiqué más de 12
+            sitios para marcas, emprendimientos y tiendas online. Me enfoco en que carguen rápido, se vean bien en el
+            celular y lleven a la gente a escribirte o comprar.
           </p>
           <div className={s.stats} data-rv>
             {STATS.map(([n, label]) => (
