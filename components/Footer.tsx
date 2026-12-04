@@ -12,10 +12,9 @@ export default function Footer() {
         </div>
         <div className={s.bottom}>
           <div className={s.social}>
-            <a href={SOCIAL.instagram}>Instagram</a>
-            <a href={SOCIAL.tiktok}>TikTok</a>
-            <a href={SOCIAL.behance}>Behance</a>
-            <a href={SOCIAL.linkedin}>LinkedIn</a>
+            <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={SOCIAL.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
           <span>[Ciudad], Argentina · © {new Date().getFullYear()} Ian Merlo</span>
         </div>

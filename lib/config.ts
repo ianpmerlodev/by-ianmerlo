@@ -3,10 +3,9 @@ export const WHATSAPP = '5492215236489'; // código de país + área + número, 
 export const EMAIL = 'contacto.ianpmerlo@gmail.com';
 export const SITE_URL = 'https://ianpmerlodev.github.io/by-ianmerlo'; // cambiá cuando tengas dominio propio
 export const SOCIAL = {
-  instagram: '#',
-  tiktok: '#',
-  behance: '#',
-  linkedin: '#',
+  instagram: 'https://www.instagram.com/by.ianmerlo/',
+  tiktok: 'https://www.tiktok.com/@by.gamma',
+  linkedin: 'https://www.linkedin.com/in/ianmerlo/',
 };
 // ============================
 

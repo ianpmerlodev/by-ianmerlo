@@ -2,8 +2,8 @@ import { asset } from '@/lib/asset';
 import s from './About.module.css';
 
 const STATS = [
-  ['+[XX]', 'webs publicadas'],
-  ['+[X]', 'años de experiencia'],
+  ['+12', 'webs publicadas'],
+  ['+7', 'años de experiencia'],
   ['<24h', 'tiempo de respuesta'],
 ];
 
