@@ -16,7 +16,7 @@ export default function Footer() {
             <a href={SOCIAL.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
             <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
-          <span>[Ciudad], Argentina · © {new Date().getFullYear()} Ian Merlo</span>
+          <span>La Plata, Argentina · © {new Date().getFullYear()} Ian Merlo</span>
         </div>
       </div>
     </footer>

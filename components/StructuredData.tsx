@@ -13,6 +13,12 @@ export default function StructuredData() {
       'Diseño y desarrollo web desde cero, optimización de velocidad y SEO técnico, y tiendas Tiendanube.',
     email: EMAIL,
     telephone: `+${WHATSAPP}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'La Plata',
+      addressRegion: 'Buenos Aires',
+      addressCountry: 'AR',
+    },
     areaServed: { '@type': 'Country', name: 'Argentina' },
     founder: { '@type': 'Person', name: 'Ian Merlo' },
     knowsLanguage: 'es',
