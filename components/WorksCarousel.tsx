@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset } from '@/lib/asset';
 import AutoplayVideo from './AutoplayVideo';
 import s from './WorksCarousel.module.css';
@@ -10,7 +10,11 @@ export type Work = { label: string; video?: string; poster?: string; alt?: strin
 /**
  * Celulares en abanico: el elegido queda al frente y los demás se inclinan detrás.
  * Se cambia deslizando (dedo o mouse), con las flechas, los puntos o el teclado.
+ * Es circular: después del último vuelve el primero, así nunca queda un costado vacío.
  */
+
+// Lleva x al rango [-n/2, n/2): la distancia más corta de un celular al del frente.
+const wrap = (x: number, n: number) => ((((x + n / 2) % n) + n) % n) - n / 2;
 export default function WorksCarousel({ works, start = 0 }: { works: Work[]; start?: number }) {
   const n = works.length;
   const [active, setActive] = useState(start);
@@ -19,18 +23,23 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
   const stage = useRef<HTMLDivElement>(null);
   const gesture = useRef<{ x: number; y: number; id: number; step: number; locked: boolean | null } | null>(null);
 
-  const go = (i: number) => setActive(Math.max(0, Math.min(n - 1, i)));
+  const prevD = useRef<number[]>([]);
+  const idx = ((active % n) + n) % n; // cuál está al frente (0..n-1)
+
+  const go = (i: number) => setActive(i);
+  // Ir a un celular puntual por el camino más corto.
+  const goTo = (i: number) => setActive(active + Math.round(wrap(i - idx, n)));
 
   const onDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     // Distancia entre celulares en pantalla = cuánto hay que arrastrar para pasar de uno.
     const cards = stage.current!.children;
-    const near = cards[active + 1] ?? cards[active - 1];
+    const near = cards[(idx + 1) % n];
     const center = (el: Element) => {
       const r = el.getBoundingClientRect();
       return r.left + r.width / 2;
     };
-    const step = near ? Math.abs(center(near) - center(cards[active])) || 200 : 200;
+    const step = near && near !== cards[idx] ? Math.abs(center(near) - center(cards[idx])) || 200 : 200;
     gesture.current = { x: e.clientX, y: e.clientY, id: e.pointerId, step, locked: null };
   };
 
@@ -49,10 +58,7 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
       stage.current!.setPointerCapture(e.pointerId);
       setDragging(true);
     }
-    let d = dx / g.step;
-    // Resistencia en los extremos.
-    if ((active === 0 && d > 0) || (active === n - 1 && d < 0)) d *= 0.3;
-    setDrag(d);
+    setDrag(dx / g.step);
   };
 
   const onUp = (e: React.PointerEvent) => {
@@ -66,7 +72,7 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
     } else {
       // Toque sin arrastre sobre un celular de costado: traerlo al frente.
       const card = (e.target as Element).closest<HTMLElement>('[data-i]');
-      if (card) go(Number(card.dataset.i));
+      if (card) goTo(Number(card.dataset.i));
     }
     setDrag(0);
     setDragging(false);
@@ -78,6 +84,11 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
     else return;
     e.preventDefault();
   };
+
+  const ds: number[] = [];
+  useEffect(() => {
+    prevD.current = ds;
+  });
 
   return (
     <div className={s.wrap} data-rv>
@@ -96,15 +107,19 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
         onDragStart={e => e.preventDefault()}
       >
         {works.map((w, i) => {
-          const d = i - active + drag;
+          const d = wrap(i - active + drag, n);
           const a = Math.abs(d);
+          // El que da la vuelta (de un extremo al otro) salta sin animarse por detrás de los demás.
+          const jump = prevD.current[i] !== undefined && Math.abs(d - prevD.current[i]) > n / 2;
+          ds[i] = d;
+          const edge = n / 2 - 0.15; // se desvanece justo antes de dar la vuelta
           return (
             <figure
               key={i}
               data-i={i}
-              className={`${s.phone} ${i === active ? s.current : ''}`}
-              style={{ '--d': d, '--a': Math.min(a, 2.5), zIndex: 10 - Math.round(a), opacity: a > 2.6 ? 0 : 1 } as React.CSSProperties}
-              aria-hidden={i !== active}
+              className={`${s.phone} ${i === idx ? s.current : ''} ${jump ? s.jump : ''}`}
+              style={{ '--d': d, '--a': Math.min(a, 2.5), zIndex: 10 - Math.round(a), opacity: Math.max(0, Math.min(1, (edge - a) / 0.35)) } as React.CSSProperties}
+              aria-hidden={i !== idx}
               aria-label={`${i + 1} de ${n}: ${w.label}`}
             >
               <div className={s.frame}>
@@ -121,27 +136,27 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
       </div>
 
       <div className={s.controls}>
-        <button type="button" className={s.arrow} onClick={() => go(active - 1)} disabled={active === 0} aria-label="Trabajo anterior">
+        <button type="button" className={s.arrow} onClick={() => go(active - 1)} aria-label="Trabajo anterior">
           ←
         </button>
         <div className={s.info}>
           <p className={`lb ${s.caption}`} aria-live="polite">
-            {works[active].label}
+            {works[idx].label}
           </p>
           <div className={s.dots}>
             {works.map((w, i) => (
               <button
                 key={i}
                 type="button"
-                className={`${s.dot} ${i === active ? s.dotOn : ''}`}
-                onClick={() => go(i)}
+                className={`${s.dot} ${i === idx ? s.dotOn : ''}`}
+                onClick={() => goTo(i)}
                 aria-label={`Ver trabajo ${i + 1}`}
-                aria-current={i === active}
+                aria-current={i === idx}
               />
             ))}
           </div>
         </div>
-        <button type="button" className={s.arrow} onClick={() => go(active + 1)} disabled={active === n - 1} aria-label="Trabajo siguiente">
+        <button type="button" className={s.arrow} onClick={() => go(active + 1)} aria-label="Trabajo siguiente">
           →
         </button>
       </div>
