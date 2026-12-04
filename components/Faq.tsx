@@ -2,12 +2,30 @@ import { asset } from '@/lib/asset';
 import s from './Faq.module.css';
 
 const QA = [
-  ['¿Cuánto tarda una web?', '[Tu respuesta: plazos típicos por tipo de proyecto.]'],
-  ['¿Podés optimizar una web que no hiciste vos?', '[Tu respuesta.]'],
-  ['¿Incluye dominio y hosting?', '[Tu respuesta.]'],
-  ['¿Cómo se paga?', '[Tu respuesta: anticipo, cuotas, medios de pago.]'],
-  ['¿Puedo pedir cambios después?', '[Tu respuesta: rondas de cambios incluidas.]'],
-  ['¿Cómo reservo mi lugar?', '[Tu respuesta.]'],
+  [
+    '¿Cuánto tarda una web?',
+    'Una landing page está lista en 7 a 10 días. Una web completa lleva de 2 a 3 semanas, y una tienda online de 1 a 2 semanas. El plazo corre desde que tengo tus textos, fotos y logo; si no los tenés, te ayudo a armarlos.',
+  ],
+  [
+    '¿Podés optimizar una web que no hiciste vos?',
+    'Sí. Trabajo con webs en WordPress, Tiendanube, Shopify o hechas a medida. Primero hago un diagnóstico gratis para ver qué la frena y te digo qué se puede mejorar antes de cobrarte nada.',
+  ],
+  [
+    '¿Incluye dominio y hosting?',
+    'No están incluidos, pero me encargo de todo: te digo qué comprar, lo configuro y dejo la web publicada. El dominio .com.ar se paga una vez por año en NIC Argentina y es barato. Para una landing, el hosting puede ser gratis.',
+  ],
+  [
+    '¿Cómo se paga?',
+    '50% para empezar y 50% al entregar, por transferencia o Mercado Pago. Si es un proyecto más grande, podemos dividirlo en más pagos.',
+  ],
+  [
+    '¿Puedo pedir cambios después?',
+    'Sí. Cada proyecto incluye 2 rondas de cambios. Después de la entrega, podés sumar el plan de mantenimiento ($30.000/mes) o pedir cambios puntuales que se cotizan aparte.',
+  ],
+  [
+    '¿Cómo reservo mi lugar?',
+    'Escribime por WhatsApp o desde el formulario contándome qué necesitás. En menos de 24 horas te mando una propuesta con precio y plazo. Con el 50% inicial queda reservada tu fecha.',
+  ],
 ];
 
 export default function Faq() {
