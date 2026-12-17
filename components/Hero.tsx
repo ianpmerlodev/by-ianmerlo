@@ -30,10 +30,16 @@ export default function Hero() {
               <span className={s.light} />
               <span className={s.light} />
               <span className={s.light} />
-              <span className={s.url}>tumarca.com</span>
+              <span className={s.url}>downtowntienda.mitiendanube.com</span>
             </div>
-            {/* Reemplazá por <img className={s.shot} src={asset('/assets/tu-captura.webp')} alt="..." /> */}
-            <div className={`ph ${s.placeholder}`}>Captura de tu mejor web</div>
+            <img
+              className={s.shot}
+              src={asset('/assets/downtown-tienda.webp')}
+              width={1200}
+              height={758}
+              alt="Inicio de la tienda online de Downtown, hecha en Tiendanube"
+              fetchPriority="high"
+            />
           </div>
           <img
             src={asset('/assets/ian-hero.webp')} width={282} height={708}
