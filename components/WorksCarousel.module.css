@@ -1,6 +1,6 @@
-.wrap{display:flex;flex-direction:column;gap:36px;--pw:290px;--step:225px}
+.wrap{display:flex;flex-direction:column;gap:36px;--pw:300px;--step:240px}
 
-.stage{position:relative;height:calc(var(--pw) * 2.067 + 30px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage{position:relative;height:calc(var(--pw) * 1.655 + 40px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
 .stage:focus-visible{outline:2px solid var(--blue-l);outline-offset:8px;border-radius:24px}
 .dragging{cursor:grabbing}
 
@@ -20,9 +20,10 @@
 .jump{animation:pop .5s ease-out}
 @keyframes pop{from{opacity:0}}
 .phone:not(.current){cursor:pointer}
+.current .frame{cursor:pointer}
 
 .frame{position:relative;border-radius:42px;background:#000;padding:9px;box-shadow:0 0 0 1.5px #2C3242,0 40px 80px rgba(0,0,0,.55)}
-.media{display:block;width:100%;aspect-ratio:540/1116;object-fit:cover;border-radius:34px;background:#161B27;pointer-events:none}
+.media{display:block;width:100%;aspect-ratio:540/894;object-fit:cover;object-position:top;border-radius:34px;background:#161B27;pointer-events:none}
 .empty{display:flex;align-items:center;justify-content:center;color:#7E8AA8;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .shade{position:absolute;inset:0;border-radius:42px;background:#05070D;opacity:calc(var(--a) * 0.28);pointer-events:none;transition:opacity .6s}
 .dragging .shade{transition:none}
@@ -33,6 +34,8 @@
 .arrow:disabled{opacity:.3;cursor:default}
 .info{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:220px}
 .caption{font-size:11px;color:#8FA0C4;text-align:center}
+.visit{font-size:14px;color:#fff;text-decoration:none;border-bottom:1px solid #3D4559;padding-bottom:2px;transition:border-color .2s,color .2s}
+.visit:hover{color:var(--blue-l);border-color:var(--blue-l)}
 .dots{display:flex;gap:8px}
 .dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#2C3242;cursor:pointer;transition:width .3s,background .3s}
 .dotOn{width:24px;background:var(--blue-l)}

@@ -5,12 +5,13 @@ import { asset } from '@/lib/asset';
 import AutoplayVideo from './AutoplayVideo';
 import s from './WorksCarousel.module.css';
 
-export type Work = { label: string; video?: string; poster?: string; alt?: string };
+export type Work = { label: string; video?: string; poster?: string; alt?: string; href?: string };
 
 /**
  * Celulares en abanico: el elegido queda al frente y los demás se inclinan detrás.
  * Se cambia deslizando (dedo o mouse), con las flechas, los puntos o el teclado.
  * Es circular: después del último vuelve el primero, así nunca queda un costado vacío.
+ * Tocar el celular del frente abre esa web en otra pestaña.
  */
 
 // Lleva x al rango [-n/2, n/2): la distancia más corta de un celular al del frente.
@@ -72,11 +73,20 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
     } else {
       // Toque sin arrastre sobre un celular de costado: traerlo al frente.
       const card = (e.target as Element).closest<HTMLElement>('[data-i]');
-      if (card) goTo(Number(card.dataset.i));
+      if (!card) return endGesture();
+      const i = Number(card.dataset.i);
+      if (i === idx) {
+        const href = works[i].href;
+        if (href) window.open(href, '_blank', 'noopener');
+      } else goTo(i);
     }
+    endGesture();
+  };
+
+  function endGesture() {
     setDrag(0);
     setDragging(false);
-  };
+  }
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') go(active + 1);
@@ -143,6 +153,11 @@ export default function WorksCarousel({ works, start = 0 }: { works: Work[]; sta
           <p className={`lb ${s.caption}`} aria-live="polite">
             {works[idx].label}
           </p>
+          {works[idx].href && (
+            <a className={s.visit} href={works[idx].href} target="_blank" rel="noopener noreferrer">
+              Ver la web ↗
+            </a>
+          )}
           <div className={s.dots}>
             {works.map((w, i) => (
               <button
