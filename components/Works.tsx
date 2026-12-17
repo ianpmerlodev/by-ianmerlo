@@ -12,7 +12,12 @@ const WORKS: Work[] = [
     poster: '/assets/downtown-girls.jpg',
     alt: 'Recorrido por la tienda Downtown Girls',
   },
-  { label: '[Marca] · [Tipo]' },
+  {
+    label: 'Downtown · Tiendanube',
+    video: '/assets/downtown-tienda.mp4',
+    poster: '/assets/downtown-tienda.jpg',
+    alt: 'Recorrido por la tienda de ropa streetwear Downtown',
+  },
   { label: '[Marca] · [Tipo]' },
 ];
 
